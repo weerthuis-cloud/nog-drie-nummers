@@ -3,158 +3,317 @@
 <head>
 <meta charset="utf-8">
 <title>Nog drie nummers</title>
-<meta name="claude:search" content="Een Nederlandstalige pagina in de sfeer van een luisterhoek met een platenspeler om drie nummers voor je uitvaart en andere wensen vast te leggen. Je bewaart ze als bestand voor je nabestaanden. Er wordt niets naar een server gestuurd.">
+<meta name="description" content="Kies drie nummers voor je uitvaart en leg je laatste wensen vast. Alles blijft in je eigen browser.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#17110c">
 <style>
 @font-face{font-family:G;src:url(lettertypes/eb-garamond-regular.woff2) format("woff2")}
 @font-face{font-family:G;font-style:italic;src:url(lettertypes/eb-garamond-italic.woff2) format("woff2")}
-:root{--muur:#efe9df;--vlak:#f9f6f0;--inkt:#2d241d;--zacht:#6d6056;--hout:#8a532f;--lijn:#b9aa97;color-scheme:light}
+:root{--nacht:#17110c;--room:#f8eeda;--lamp:#f0b45c;--doek:#a03d17;--verf:#1d3b45;--oker:#dba541;color-scheme:dark}
 *{box-sizing:border-box}
-body{margin:0;background:var(--muur);color:var(--inkt);font:19px/1.55 G,Georgia,serif}
-.binnen{max-width:760px;margin:0 auto;padding:0 20px}
-header{padding:34px 0 0}
-h1{font-weight:400;font-size:clamp(2.8rem,10vw,5rem);line-height:1;margin:0}
-.onder{font-style:italic;color:var(--zacht);margin:8px 0 24px;font-size:1.25rem}
-.scene{max-width:900px;margin:0 auto}.scene svg{display:block;width:100%;height:auto}
-.speelt .stip{animation:loop 1.8s linear infinite}
-@keyframes loop{to{stroke-dashoffset:-144}}
-@media (prefers-reduced-motion:reduce){.speelt .stip{animation:none}}
-h2{font-weight:400;font-size:2rem;margin:52px 0 10px}
-p{margin:0 0 14px}.intro{margin-top:34px;font-size:1.35rem}.klein{font-size:1rem;color:var(--zacht)}
-label{display:block;font-style:italic;color:var(--zacht);margin-top:16px}
-input,select,textarea{font:inherit;color:var(--inkt);background:var(--vlak);border:1px solid var(--lijn);border-radius:4px;width:100%;padding:9px 12px}
-textarea{resize:vertical;min-height:80px}
-.plank{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:end;border-bottom:14px solid var(--hout);margin:24px 0 34px;padding:0 8px}
-.hoes{position:relative;aspect-ratio:1;box-shadow:0 6px 14px rgba(45,36,29,.28)}
-.hoes svg{display:block;width:100%;height:100%}
-.hoes span{position:absolute;left:0;right:0;bottom:0;background:var(--vlak);padding:4px 8px;font-size:.9rem;line-height:1.2;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
-.track{border-top:1px solid var(--lijn);padding:22px 0 26px}
-.nr{font-style:italic;font-size:1.6rem;color:var(--hout)}
-.velden{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 18px}.breed{grid-column:1/-1}
-.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-input.titel{font-size:1.6rem;margin-top:8px}
-.acties{background:#e3d9ca;margin-top:44px;padding:1px 0 52px}
-button,.knop{font:600 1.05rem G,Georgia,serif;font-style:normal;cursor:pointer;background:var(--hout);color:#fff;border:1px solid var(--hout);border-radius:4px;padding:10px 16px;margin:0}
-.stil{background:transparent;color:var(--inkt)}
-.rij{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0}
-input.verborgen{position:absolute;opacity:0;width:1px;height:1px}
-:focus-visible,.knop:focus-within{outline:3px solid #2f5d8a;outline-offset:2px}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--nacht);color:var(--room);font:20px/1.5 G,Georgia,serif;overflow-x:hidden;overflow-x:clip}
+h1,h2,h3{font-weight:400;margin:0;line-height:.95;letter-spacing:-.02em}
+p{margin:0 0 16px;max-width:34em}
+button,input,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid #fff;outline-offset:3px;box-shadow:0 0 0 3px #000}
 [hidden]{display:none!important}
-@media (max-width:600px){.velden{grid-template-columns:1fr}.hoes span{font-size:.75rem}}
-@media print{.acties,.scene,.plank{display:none!important}body{background:#fff}}
-header.binnen{padding-top:88px}
-header h1{border-bottom:1px solid var(--inkt);padding-bottom:22px}
-.onder{margin:18px 0 0}
-.intro{margin-top:56px}
-input,select,textarea{background:transparent;border:0;border-bottom:1px solid var(--lijn);border-radius:0;padding:8px 0}
-input.titel{font-size:2rem}
-.acties{background:transparent;border-top:1px solid var(--inkt)}
-.foto{position:relative;padding:0;background:#2a1d13}
-.foto img{display:block;width:100%;height:min(88vh,760px);object-fit:cover;object-position:30% 60%}
-.titel-op{position:absolute;inset:auto 0 0;padding:120px max(20px,calc(50% - 360px)) 30px;background:linear-gradient(transparent,rgba(28,18,10,.88));color:#fbf6ec}
-.foto h1{border:0;padding:0}
-.foto .onder{color:#eadfcd;margin:8px 0 0}
-.proef{text-align:right;font-size:.85rem;color:var(--zacht);margin:6px 12px 0}
-@media (max-width:600px){.foto img{height:62vh;object-position:48% 60%}}
-@media print{.foto,.proef{display:none}}
-:root{--muur:#f3e6cc;--vlak:#fbf3e2;--inkt:#2b1a10;--zacht:#6b5040;--hout:#a8451c;--lijn:#c9a878}
-header.kamer{background:#3b2314;color:#f6e8cc;padding:0 0 22px;border-bottom:8px solid #d99a20}
-header.kamer .binnen{padding-top:44px}
-.kamer h1{border:0;padding:0;color:#f6e8cc}
-.kamer .onder{color:#e8b54a;margin:8px 0 24px}
-.kamer img{display:block;width:100%;height:auto;border-radius:6px}
-.kamer .proef{color:#cdb89a;margin:8px 0 0}
-h2{color:#17606a}.nr{color:#a8451c}
-.acties{background:#17606a;color:#fbf3e2;border:0}.acties h2{color:#fbf3e2}.acties .stil{color:#fbf3e2;border-color:#fbf3e2}
-.acties button:not(.stil){background:#d99a20;border-color:#d99a20;color:#2b1a10}
-@media print{header.kamer{background:#fff;color:#000;border:0}.kamer h1{color:#000}.kamer img{display:none}}
-:root{--muur:#f2e8d5;--vlak:#faf4e8;--inkt:#26201a;--zacht:#675a4c;--hout:#a4501f;--lijn:#c6ac86}
-header.kamer{background:#211c15;border-bottom-color:#c9691f}
-.kamer .onder{color:#e8b46a}
-.kamer img{width:auto;max-width:100%;max-height:max(420px,calc(100vh - 230px))}
-.kamer .proef{text-align:left}
-h2{color:#3f4f37}.acties{background:#2f3a2a}
-.acties button:not(.stil){background:#e0a04a;border-color:#e0a04a}
-.papier{display:none}
-@media print{#f input,#f select,#f textarea{display:none}.papier{display:block;white-space:pre-wrap;overflow-wrap:anywhere;border-bottom:1px solid var(--lijn);padding:8px 0;min-height:calc(1.55em + 17px)}.papier.lang{min-height:80px}.papier.titel{font-size:2rem;margin-top:8px}.track{break-inside:avoid}}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.rand{padding-inline:max(24px,calc(50vw - 640px))}
+.pil{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:10px 26px;border:1px solid currentColor;border-radius:99px;background:transparent;text-decoration:none;color:inherit;cursor:pointer;line-height:1.2;transition:background .2s,color .2s}
+.pil:hover{background:var(--room);color:var(--nacht)}
+.pil.vol{background:var(--lamp);border-color:var(--lamp);color:var(--nacht)}.pil.vol:hover{background:var(--room);border-color:var(--room)}
+
+/* Opening: het licht gaat aan */
+.opening{min-height:100vh;min-height:100svh;display:grid;grid-template-columns:minmax(0,1fr) min(54vw,86vh);overflow:hidden}
+.opening .tekst{display:flex;flex-direction:column;justify-content:flex-end;padding:48px 32px 56px max(24px,calc(50vw - 640px));position:relative;z-index:1}
+.opening h1{font-size:clamp(4.2rem,10.6vw,10.5rem);line-height:.84;margin-bottom:34px}
+.opening h1 span{display:block}
+.onder{font-style:italic;font-size:1.65rem;line-height:1.3;color:var(--lamp);margin-bottom:30px}
+.beeld{position:relative;margin:0;overflow:hidden}
+.beeld img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 60%;animation:licht 3.2s ease-out both}
+.beeld::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 49% 9%,rgba(255,206,120,.5),transparent 38%),linear-gradient(90deg,var(--nacht),transparent 22%);animation:gloed 3.2s ease-out both}
+.beeld figcaption{position:absolute;right:14px;bottom:10px;z-index:1;font-size:.8rem;background:rgba(23,17,12,.75);padding:1px 9px;border-radius:99px}
+@keyframes licht{0%,18%{filter:brightness(.16) saturate(.5);transform:scale(1.07)}24%{filter:brightness(.6)}30%{filter:brightness(.25)}100%{filter:none;transform:none}}
+@keyframes gloed{0%,18%{opacity:.2}24%{opacity:1}30%{opacity:.3}100%{opacity:1}}
+
+.vooraf{padding-block:120px;display:grid;grid-template-columns:1.5fr 1fr;gap:40px 80px;align-items:end}
+.vooraf .groot{font-size:clamp(1.9rem,3.6vw,3.2rem);line-height:1.16;letter-spacing:-.01em;max-width:none;margin:0}
+.klein{font-size:1.05rem;color:#d3c3a8}
+label,.lab{display:block;font-style:italic;font-size:1.1rem}
+input[type=text],textarea{display:block;width:100%;background:transparent;border:0;border-bottom:1px solid currentColor;border-radius:0;padding:8px 0;font-size:1.35rem}
+textarea{resize:none;overflow:hidden;min-height:52px;line-height:1.4}
+::placeholder{color:inherit;opacity:.68}
+
+/* Drie platen */
+.plaat{position:relative;min-height:100vh;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:40px;padding-block:90px;overflow:hidden;overflow:clip}
+.p1{background:var(--doek)}.p2{background:var(--verf)}.p3{background:var(--oker);color:var(--nacht)}
+.p3 :focus-visible{outline-color:#17110c;box-shadow:0 0 0 3px #fff}
+.hoesvak{position:relative;width:min(100%,430px);aspect-ratio:1}
+.p2 .hoesvak{order:2;justify-self:end}
+.schijf{position:absolute;inset:2%;border-radius:50%;transition:transform 1.4s cubic-bezier(.2,.8,.2,1);transform:translateX(8%)}
+.p2 .schijf{transform:translateX(-8%)}
+.zicht .schijf{transform:translateX(34%)}.p2.zicht .schijf{transform:translateX(-34%)}
+.draait .schijf{transform:translateX(50%)}.p2.draait .schijf{transform:translateX(-50%)}
+.schijf i{position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 20deg,transparent 0 8%,rgba(255,255,255,.17) 12%,transparent 17% 50%,transparent 58%,rgba(255,255,255,.17) 62%,transparent 67%),repeating-radial-gradient(circle,#0c0a09 0 2px,#221e1b 3px 4px);animation:draai 1.8s linear infinite paused}
+.draait .schijf i{animation-play-state:running}
+.schijf i::before{content:"";position:absolute;inset:33%;border-radius:50%;background:radial-gradient(circle,#0c0a09 0 5%,transparent 6%),linear-gradient(var(--lamp) 50%,var(--room) 50%)}
+.p3 .schijf i::before{background:radial-gradient(circle,#0c0a09 0 5%,transparent 6%),linear-gradient(var(--doek) 50%,var(--room) 50%)}
+@keyframes draai{to{transform:rotate(1turn)}}
+.hoes{position:absolute;inset:0;padding:0;border:0;cursor:pointer;background:var(--nacht);color:var(--room);box-shadow:0 24px 60px rgba(0,0,0,.42);overflow:hidden;text-align:left}
+.hoes svg{position:absolute;inset:0;width:100%;height:100%}
+.hoes svg *{transition:all .5s}
+.speel{position:absolute;right:18px;bottom:18px;width:64px;height:64px;border-radius:50%;background:var(--room);display:grid;place-items:center;box-shadow:0 8px 20px rgba(0,0,0,.4);transition:transform .2s}
+.hoes:hover .speel{transform:scale(1.08)}
+.speel::before{content:"";width:20px;height:24px;margin-left:5px;background:var(--nacht);clip-path:polygon(0 0,100% 50%,0 100%)}
+.draait .speel::before{width:20px;margin:0;clip-path:polygon(0 0,35% 0,35% 100%,65% 100%,65% 0,100% 0,100% 100%,0 100%)}
+.velden{position:relative;z-index:1;display:grid;gap:30px;min-width:0}
+.hoesvak+.velden{padding-left:11%}.p2 .velden{padding:0 11% 0 0}
+.velden h2{font-size:1.5rem;font-style:italic;letter-spacing:0}
+.velden .titel{font-size:clamp(2.7rem,5.4vw,5.2rem);line-height:1;letter-spacing:-.02em;padding:0 0 12px;overflow-wrap:anywhere}
+.velden .titel.lang{font-size:clamp(2rem,3.3vw,3.2rem);line-height:1.08}
+fieldset{border:0;padding:0;margin:0;min-width:0}legend{padding:0;font-style:italic;font-size:1.1rem;margin-bottom:12px}
+.keuzes{display:flex;flex-wrap:wrap;gap:9px}
+.keuzes label{position:relative;font-style:normal}
+.keuzes input{position:absolute;inset:0;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}
+.keuzes span{display:block;padding:9px 18px;border:1px solid currentColor;border-radius:99px;line-height:1.25;transition:background .2s,color .2s}
+.keuzes input:checked+span{background:var(--room);color:var(--nacht);border-color:var(--room)}
+.p3 .keuzes input:checked+span{background:var(--nacht);color:var(--room);border-color:var(--nacht)}
+.keuzes input:focus-visible+span{outline:3px solid currentColor;outline-offset:3px}
+
+/* De luisterhoek */
+.hoek{padding-block:120px 90px}
+.hoek h2,.slot h2{font-size:clamp(3rem,7.5vw,7rem);margin-bottom:24px}
+.kamer{display:block;width:100%;height:auto;margin:26px 0 24px;border-radius:4px;background:#1f1710}
+.kamer .ding{opacity:0;transform:translateY(14px);transition:opacity .8s,transform .8s}
+.kamer .aan{opacity:1;transform:none}
+.kamer .donker{opacity:.5;transition:opacity 1.2s}
+.vlam{animation:vlam 2.4s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes vlam{50%{transform:scale(.88,1.1) rotate(2deg)}}
+.twee{display:grid;grid-template-columns:1fr 1fr;gap:36px 60px;margin-top:44px}
+
+/* Achterkant */
+.slot{background:var(--room);color:var(--nacht);padding-block:120px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:60px 90px;align-items:center}
+.slot :focus-visible{outline-color:var(--nacht);box-shadow:0 0 0 3px #fff}
+.achter{aspect-ratio:1;min-height:0;background:var(--nacht);color:var(--room);padding:8%;box-shadow:0 26px 60px rgba(60,35,10,.35);display:flex;flex-direction:column;overflow:hidden;transform:rotate(-2deg)}
+.achter ol{list-style:none;margin:0;padding:0;flex:1}
+.achter li{display:grid;grid-template-columns:1.6em 1fr;padding:14px 0;border-top:1px solid #6d5b45;line-height:1.2}
+.achter li b{font-weight:400;font-size:1.5rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.achter li div{min-width:0}.achter li small{display:block;font-size:1rem;color:#d3c3a8;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.achter li>i{color:var(--lamp);font-size:1.5rem}
+.achter .van{font-style:italic;font-size:1.25rem;color:var(--lamp);margin:0 0 20px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.achter .streep{height:44px;width:120px;margin-top:16px;background:repeating-linear-gradient(90deg,var(--room) 0 2px,transparent 2px 5px,var(--room) 5px 9px,transparent 9px 11px,var(--room) 11px 12px,transparent 12px 16px)}
+.rij{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0}
+.slot .pil:hover{background:var(--nacht);color:var(--room);border-color:var(--nacht)}
+.verborgen{position:absolute;opacity:0;width:1px;height:1px}
+label.pil{font-style:normal;font-size:inherit;position:relative}label.pil:focus-within{outline:3px solid var(--nacht);outline-offset:3px}
+#melding{min-height:1.5em;font-style:italic}
+
+@media (max-width:820px){
+.opening{display:block;position:relative}
+.beeld{position:absolute;inset:0}.beeld img{object-position:35% 60%}.beeld::after{background:radial-gradient(circle at 61% 9%,rgba(255,206,120,.4),transparent 38%),linear-gradient(transparent 28%,rgba(23,17,12,.86) 68%,var(--nacht))}
+.beeld figcaption{top:10px;bottom:auto}
+.opening .tekst{min-height:100vh;min-height:100svh;padding:0 24px 36px}
+.opening h1{font-size:clamp(4rem,22vw,8rem);margin-bottom:20px}.onder{font-size:1.4rem;margin-bottom:22px}
+.vooraf,.twee,.slot,.plaat{grid-template-columns:minmax(0,1fr)}
+.vooraf,.slot,.hoek{padding-block:80px}
+.plaat{padding-block:64px;gap:44px}
+.hoesvak{width:min(62vw,360px)}.p2 .hoesvak{order:0}
+.hoesvak+.velden,.p2 .velden{padding:0}
+.kamer{width:calc(100% + 48px);max-width:none;margin-inline:-24px;border-radius:0}
+.achter li{padding:9px 0}.achter .streep{height:28px;margin-top:8px}.achter .van{margin-bottom:10px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+#papier{display:none}@page{margin:18mm}
+@media print{
+body{background:#fff;color:#000;font-size:13pt}body>*:not(#papier){display:none!important}
+#papier{display:block}#papier h1{font-size:34pt;margin-bottom:6pt}#papier h2{font-size:19pt;margin:20pt 0 5pt;padding-top:8pt;border-top:1px solid #000;overflow-wrap:anywhere;break-after:avoid;line-height:1.1}
+#papier p{white-space:pre-wrap;overflow-wrap:anywhere;margin:0 0 5pt;max-width:none}#papier .g{font-style:italic}
+}
 </style>
 </head>
 <body>
-<header class="kamer"><div class="binnen"><h1>Nog drie nummers</h1><p class="onder">Ga zitten. Luister. Denk aan ons.</p><img src="foto/luisterhoek.jpg" width="1300" height="1526" alt="Een luisterhoek bij het raam met een platenspeler onder een oranje kleed, speakers, een brandende lamp, een plank met platen en een schilderij"><p class="proef">Foto: Ánh Đặng via Pexels</p></div></header>
+<header class="opening">
+<div class="tekst"><h1><span>Nog</span> <span>drie</span> <span>nummers</span></h1><p class="onder">Ga zitten. Luister. Denk aan ons.</p><div><a class="pil vol" href="#begin">Maak je laatste plaat</a></div></div>
+<figure class="beeld"><img src="foto/luisterhoek.jpg" width="1300" height="1526" alt="Een luisterhoek bij het raam met een platenspeler onder een oranje kleed, speakers, een brandende lamp, een plank met platen en een schilderij"><figcaption>Foto: Ánh Đặng via Pexels</figcaption></figure>
+</header>
 <main>
-<form id="f" class="binnen">
-<p class="intro">Stel je een rustige hoek voor, met een platenspeler en een stoel. Wie wil, gaat zitten, luistert naar jouw drie nummers en denkt aan jullie leven samen.</p>
-<p class="klein">Wat je invult blijft in deze browser en gaat nergens naartoe. Deel je deze computer, wis dan na het downloaden je gegevens. Dit is geen testament of codicil.</p>
-<label for="naam">Jouw naam</label><input id="naam" autocomplete="off">
-<h2>Mijn drie nummers</h2>
+<form id="f">
+<section class="vooraf rand" id="begin">
+<p class="groot">Stel je een rustige hoek voor, met een platenspeler en een stoel. Wie wil, gaat zitten, luistert naar jouw drie nummers en denkt aan jullie leven samen.</p>
+<div><label for="naam">Jouw naam</label><input type="text" id="naam" autocomplete="off"><p class="klein" style="margin:24px 0 0">Wat je invult blijft in deze browser en gaat nergens naartoe. Deel je deze computer, wis dan na het downloaden je gegevens. Dit is geen testament of codicil.</p></div>
+</section>
 <div id="nummers"></div>
+<section class="hoek rand">
 <h2>De luisterhoek</h2>
-<label for="hoek">Hoe moet die eruitzien?</label><textarea id="hoek" placeholder="Een platenspeler, een makkelijke stoel, een witte roos"></textarea>
-<label for="verder">Wat wil je verder meegeven?</label><textarea id="verder"></textarea>
+<p>Hoe moet die eruitzien? Kies wat erin staat.</p>
+<svg class="kamer" id="kamer" viewBox="0 0 1200 560" role="img" aria-label="Tekening van jouw luisterhoek">
+<defs><radialGradient id="gl"><stop offset="0" stop-color="#ffd58a" stop-opacity=".85"/><stop offset=".35" stop-color="#f0a94c" stop-opacity=".35"/><stop offset="1" stop-color="#f0a94c" stop-opacity="0"/></radialGradient></defs>
+<path fill="#59402b" d="M0 0h1200v430H0z"/><path fill="#3a281a" d="M0 430h1200v130H0z"/><path fill="#76563a" d="M0 422h1200v8H0z"/>
+<g class="ding" data-d="raam"><path fill="#2a1b10" d="M88 58h224v264H88z"/><path fill="#8fb3b5" d="M100 70h96v114h-96zM204 70h96v114h-96zM100 192h96v118h-96zM204 192h96v118h-96z"/><circle cx="252" cy="116" r="24" fill="#f8eeda"/><path fill="#a03d17" d="M70 46h70c4 110-8 210-44 300H60zM330 46h-70c-4 110 8 210 44 300h36z"/><path stroke="#dba541" stroke-width="7" stroke-linecap="round" d="M50 46h300"/><path fill="#cfe3dd" opacity=".16" d="m100 310 200 0 170 250H170z"/></g>
+<g class="ding" data-d="kleed"><ellipse cx="610" cy="500" rx="370" ry="46" fill="#a03d17"/><ellipse cx="610" cy="500" rx="325" ry="37" fill="none" stroke="#dba541" stroke-width="5"/><ellipse cx="610" cy="500" rx="235" ry="25" fill="#1d3b45"/></g>
+<g><path fill="#8a5a34" d="M690 340h330v20H690z"/><path fill="#5b3820" d="M706 360h16v136h-16zM988 360h16v136h-16z"/><path fill="#a86f42" d="M716 304h180v30H716z"/><path fill="#17110c" d="M730 334h16v7h-16zM866 334h16v7h-16z"/><ellipse cx="795" cy="303" rx="66" ry="10" fill="#0c0a09"/><ellipse cx="795" cy="302" rx="22" ry="3.4" fill="#f0b45c"/><path fill="none" stroke="#d8cdb9" stroke-width="5" stroke-linecap="round" d="M880 302v-20l-46 14"/><path fill="#17110c" d="M716 380h270v96H716z" opacity=".35"/><path stroke-width="9" d="M734 384v90" stroke="#dba541"/><path stroke-width="9" d="M748 384v90" stroke="#a03d17"/><path stroke-width="9" d="M762 384v90" stroke="#8fb3b5"/><path stroke-width="9" d="M776 384v90" stroke="#f8eeda"/><path stroke-width="9" d="m794 386 10 88" stroke="#a03d17"/></g>
+<g class="ding" data-d="foto"><path stroke="#17110c" stroke-width="2" fill="none" d="m740 100 60-36 60 36"/><path fill="#dba541" d="M722 100h156v140H722z"/><path fill="#f8eeda" d="M734 112h132v116H734z"/><circle cx="784" cy="160" r="17" fill="#6d4a30"/><circle cx="822" cy="166" r="15" fill="#a03d17"/><path fill="#1d3b45" d="M752 228c0-34 14-48 32-48s28 12 30 28c4-14 46-16 46 20z"/></g>
+<g class="ding" data-d="stoel"><path fill="#17110c" d="m398 470-10 40h14l12-40zM586 470l10 40h-14l-12-40z"/><path fill="#2f6470" d="M392 270c0-44 30-62 100-62s100 18 100 62v140H392z"/><path fill="#1d4551" d="M362 352c0-30 50-30 50 0v52h160v-52c0-30 50-30 50 0v124H362z"/><path fill="#3b7683" d="M408 392c0-14 168-14 168 0v32H408z"/><path fill="#dba541" d="m455 316 72-9 9 74-73 8z"/></g>
+<g class="ding" data-d="roos"><path fill="#b9d0cd" opacity=".85" d="M922 292h34l-5 48h-24z"/><path fill="none" stroke="#7c9860" stroke-width="5" d="M939 326c-3-40 5-66 2-88"/><path fill="#7c9860" d="M940 284c14-20 28-20 34-18-4 14-16 22-34 18zM938 270c-12-16-24-16-30-13 4 12 14 18 30 13z"/><path fill="#fffaf0" d="M916 222c0-26 14-34 25-34s25 8 25 34c0 16-12 24-25 24s-25-8-25-24z"/><path fill="none" stroke="#d3bf9d" stroke-width="3" d="M924 212c10 12 24 12 34 0M930 224c8 8 16 6 20-4M941 190c-8 8-8 16 0 20 8-2 10-8 6-14"/></g>
+<g class="ding" data-d="kaars"><circle cx="985" cy="272" r="105" fill="url(#gl)"/><path fill="#f8eeda" d="M975 290h20v50h-20z"/><path class="vlam" fill="#ffc766" d="M985 254c10 14 11 20 9 27-3 8-15 8-18 0-2-7 1-13 9-27z"/></g>
+<g class="donker" id="donker"><path fill="#0f0a06" d="M0 0h1200v560H0z"/></g>
+<g class="ding" data-d="lamp"><circle cx="650" cy="190" r="330" fill="url(#gl)"/><path stroke="#17110c" stroke-width="7" d="M650 190v306"/><path fill="#17110c" d="M612 494h76v9h-76z"/><path fill="#ffdd9c" d="M620 118h60l30 80H590z"/></g>
+</svg>
+<fieldset><legend class="sr">In de luisterhoek staat</legend><div class="keuzes" id="spullen"></div></fieldset>
+<div class="twee"><div><label for="hoek">Wat hoort er nog meer bij?</label><textarea id="hoek" rows="1"></textarea></div><div><label for="verder">Wat wil je verder meegeven?</label><textarea id="verder" rows="1"></textarea></div></div>
+</section>
 </form>
-<section class="acties"><div class="binnen">
+<section class="slot rand">
+<div class="achter" aria-hidden="true"><p class="van" id="a-van"></p><ol id="a-lijst"></ol><div class="streep"></div></div>
+<div>
 <h2>Geef het door</h2>
 <p>Niemand kan dit vinden als jij het niet geeft. Download het en vertel iemand die je vertrouwt waar het staat.</p>
 <div class="rij">
-<button type="button" id="dl">Download voor nabestaanden</button>
-<button type="button" class="stil" id="backup">Bewaar om later te bewerken</button>
-<label class="knop stil">Open bewaard bestand<input class="verborgen" type="file" id="open" accept=".json"></label>
-<button type="button" class="stil" id="print">Afdrukken</button>
+<button type="button" class="pil vol" id="dl">Download voor nabestaanden</button>
+<button type="button" class="pil" id="backup">Bewaar om later te bewerken</button>
+<label class="pil">Open bewaard bestand<input class="verborgen" type="file" id="open" accept=".json"></label>
+<button type="button" class="pil" id="print">Afdrukken</button>
 </div>
-<div class="rij"><button type="button" class="stil" id="wis">Wis mijn gegevens</button><button type="button" id="zeker" hidden>Ja, alles wissen</button></div>
+<div class="rij"><button type="button" class="pil" id="wis">Wis mijn gegevens</button><button type="button" class="pil vol" id="zeker" hidden>Ja, alles wissen</button></div>
 <p id="melding" role="status"></p>
-</div></section>
+</div>
+</section>
 </main>
+<div id="papier"></div>
 <script>
 const $=id=>document.getElementById(id), sleutel='laatste-wensen-v1';
 const momenten=['Nog niet bepaald','Bij binnenkomst','Tijdens de dienst','Bij het afscheid'];
+const dingen={stoel:'Een makkelijke stoel',lamp:'Een lamp die brandt',roos:'Een witte roos',kaars:'Een kaars',foto:'Een foto',kleed:'Een zacht kleed',raam:'Een raam'};
 for(let i=1;i<=3;i++){
-  const s=document.createElement('div');
-  s.className='track'; s.setAttribute('role','group'); s.setAttribute('aria-label','Nummer '+i);
-  s.innerHTML=`<div class="nr">Nummer ${i}</div><div class="velden"><div class="breed"><label class="sr" for="titel${i}">Titel van nummer ${i}</label><input class="titel" id="titel${i}" autocomplete="off" placeholder="Titel"></div><div><label for="artiest${i}">Artiest of componist</label><input id="artiest${i}" autocomplete="off"></div><div><label for="moment${i}">Wanneer</label><select id="moment${i}">${momenten.map(m=>`<option>${m}</option>`).join('')}</select></div><div class="breed"><label for="waarom${i}">Waar moeten ze aan denken?</label><textarea id="waarom${i}"></textarea></div></div>`;
+  const s=document.createElement('section');
+  s.className='plaat rand p'+i; s.setAttribute('aria-labelledby','kop'+i);
+  s.innerHTML=`<div class="hoesvak"><div class="schijf" aria-hidden="true"><i></i></div><button type="button" class="hoes" aria-pressed="false" aria-label="Laat plaat ${i} draaien. Je hoort alleen de naald."><svg viewBox="0 0 400 400" aria-hidden="true"></svg><span class="speel"></span></button></div>
+<div class="velden"><h2 id="kop${i}">Nummer ${i}</h2><div><label class="sr" for="titel${i}">Titel van nummer ${i}</label><textarea class="titel" id="titel${i}" rows="1" autocomplete="off" placeholder="Titel"></textarea></div>
+<div><label for="artiest${i}">Artiest of componist</label><input type="text" id="artiest${i}" autocomplete="off"></div>
+<fieldset><legend>Wanneer</legend><div class="keuzes">${momenten.map((m,n)=>`<label><input type="radio" name="moment${i}" value="${m}"${n?'':' checked'}><span>${m}</span></label>`).join('')}</div></fieldset>
+<div><label for="waarom${i}">Waar moeten ze aan denken?</label><textarea id="waarom${i}" rows="1"></textarea></div></div>`;
   $('nummers').append(s);
 }
-const velden=[...$('f').querySelectorAll('input,select,textarea')];
-// Afdrukken: invoervelden kappen lange tekst af, daarom krijgt elk veld een gewone tekstkopie die alleen op papier staat.
-const papier=velden.map(v=>{const p=document.createElement('div');p.className='papier'+(v.matches('.titel')?' titel':'')+(v.matches('textarea')?' lang':'');v.after(p);return p});
-const naarPapier=()=>velden.forEach((v,i)=>papier[i].textContent=v.value);
-addEventListener('beforeprint',naarPapier);
-const lees=()=>Object.fromEntries(velden.map(v=>[v.id,v.value]));
-const zet=d=>velden.forEach(v=>{if(typeof d?.[v.id]==='string')v.value=d[v.id]});
+$('spullen').innerHTML=Object.entries(dingen).map(([k,t])=>`<label><input type="checkbox" name="spullen" value="${k}"><span>${t}</span></label>`).join('');
+const platen=[...document.querySelectorAll('.plaat')];
+const teksten=[...$('f').querySelectorAll('input[type=text],textarea')];
+const vinkjes=[...$('f').querySelectorAll('[name=spullen]')];
+const lees=()=>{
+  const d=Object.fromEntries(teksten.map(v=>[v.id,v.value]));
+  for(let i=1;i<=3;i++)d['moment'+i]=$('f').elements['moment'+i].value;
+  d.spullen=vinkjes.filter(v=>v.checked).map(v=>v.value).join(',');
+  return d;
+};
+const herken=d=>!!d&&[...teksten.map(v=>v.id),'spullen'].some(k=>typeof d[k]==='string');
+const zet=d=>{
+  teksten.forEach(v=>v.value=typeof d?.[v.id]==='string'?d[v.id]:'');
+  for(let i=1;i<=3;i++)$('f').elements['moment'+i].value=momenten.includes(d?.['moment'+i])?d['moment'+i]:momenten[0];
+  const s=typeof d?.spullen==='string'?d.spullen.split(','):[];
+  vinkjes.forEach(v=>v.checked=s.includes(v.value));
+  toon();
+};
 const meld=t=>$('melding').textContent=t;
 const bewaar=()=>{try{localStorage.setItem(sleutel,JSON.stringify(lees()))}catch(e){}};
-try{zet(JSON.parse(localStorage.getItem(sleutel)))}catch(e){}
-$('f').addEventListener('input',()=>{bewaar()});
+
+// Elke letter van de titel tekent mee aan de hoes: ringen, golven of lichtstralen.
+const kleuren=[['#f0b45c','#f8eeda','#d9622b'],['#9cc3c4','#f8eeda','#dba541'],['#f0b45c','#a03d17','#f8eeda']];
+function teken(i,titel){
+  const l=[...(titel.trim()||'nog drie nummers')].slice(0,26).map(c=>c.toLowerCase().codePointAt(0)), k=kleuren[i], n=l.length;
+  const vaag=titel.trim()?1:.45;
+  let s='';
+  l.forEach((c,j)=>{
+    const kl=k[(c+j)%3];
+    if(i===0){const r=24+j*(250/n),o=2*Math.PI*r,deel=.3+(c*7%60)/100;
+      s+=`<circle cx="200" cy="200" r="${r.toFixed(1)}" fill="none" stroke="${kl}" stroke-width="${(130/n).toFixed(1)}" stroke-dasharray="${(o*deel).toFixed(1)} ${o.toFixed(1)}" transform="rotate(${c*47%360} 200 200)"/>`;
+    }else if(i===1){const y=30+j*(350/n),a=8+c*5%46,x=c*13%120;
+      s+=`<path fill="none" stroke="${kl}" stroke-width="${(2+90/n).toFixed(1)}" d="M-20 ${y.toFixed(1)}C${70+x} ${(y-a).toFixed(1)} ${130+x} ${(y+a).toFixed(1)} 210 ${y.toFixed(1)}S${300+x/2} ${(y-a).toFixed(1)} 420 ${(y+a/3).toFixed(1)}"/>`;
+    }else{const w=(j+.5)/n*160+10,b=2+(c*3%9)*.7*Math.min(1.6,12/n),p=h=>{const q=h*Math.PI/180;return (200+620*Math.cos(q)).toFixed(1)+' '+(40+620*Math.sin(q)).toFixed(1)};
+      s+=`<path fill="${kl}" d="M200 40L${p(w-b)}L${p(w+b)}z"/>`;}
+  });
+  if(i===2)s+='<circle cx="200" cy="40" r="34" fill="#f8eeda"/>';
+  platen[i].querySelector('svg').innerHTML=`<g opacity="${vaag}">${s}</g>`;
+}
+const getekend=[];
+function toon(){
+  const d=lees();
+  $('a-van').textContent=d.naam?'Samengesteld door '+d.naam:'Samengesteld door jou';
+  $('a-lijst').replaceChildren(...[1,2,3].map(i=>{
+    const li=document.createElement('li'),nr=document.createElement('i'),v=document.createElement('div'),b=document.createElement('b'),s=document.createElement('small');
+    nr.textContent=i;b.style.display='block';b.textContent=d['titel'+i]||'Nog te kiezen';s.textContent=[d['artiest'+i],d['moment'+i]].filter(Boolean).join(', ');
+    v.append(b,s);li.append(nr,v);return li;
+  }));
+  for(let i=0;i<3;i++){const t=d['titel'+(i+1)];if(getekend[i]!==t){getekend[i]=t;teken(i,t)}}
+  const s=d.spullen.split(',');
+  document.querySelectorAll('.ding').forEach(g=>g.classList.toggle('aan',s.includes(g.dataset.d)));
+  $('donker').style.opacity=s.includes('lamp')?0:s.includes('kaars')||s.includes('raam')?.28:.5;
+  $('kamer').setAttribute('aria-label','Tekening van jouw luisterhoek met een platenspeler'+s.filter(k=>dingen[k]).map(k=>', '+dingen[k].toLowerCase()).join(''));
+  pas();
+}
+// Velden groeien mee, een lange titel wordt kleiner en loopt door op de volgende regel.
+function pas(){
+  $('f').querySelectorAll('textarea').forEach(t=>{if(t.matches('.titel'))t.classList.toggle('lang',t.value.length>24);t.style.height='auto';t.style.height=t.scrollHeight+1+'px'});
+}
+let oud=null;try{oud=JSON.parse(localStorage.getItem(sleutel))}catch(e){}
+zet(oud);
+addEventListener('resize',pas);document.fonts?.ready.then(pas);
+$('f').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('.titel'))e.preventDefault()});
+$('f').addEventListener('input',e=>{const t=e.target;if(t.matches('.titel')&&/[\r\n]/.test(t.value))t.value=t.value.replace(/\s*[\r\n]+\s*/g,' ');bewaar();toon()});
 $('f').addEventListener('submit',e=>e.preventDefault());
-window.claude?.hot?.snapshot(lees);
-window.claude?.hot?.ready?.(d=>zet(d));
-let downloads=null;
-if(window.claude?.use){$('print').hidden=true;window.claude.use('downloads').then(d=>downloads=d)}
-async function opslaan(filename,data){
+if('IntersectionObserver'in window){const o=new IntersectionObserver(r=>r.forEach(e=>e.target.classList.toggle('zicht',e.isIntersecting)),{threshold:.35});platen.forEach(p=>o.observe(p))}else platen.forEach(p=>p.classList.add('zicht'));
+
+// De naald: zacht gekraak, in de browser zelf gemaakt.
+let geluid,bron;
+function naald(aan){
   try{
-    if(downloads) await downloads.save({filename,data});
-    else if(window.claude) return meld('Downloaden lukt in deze weergave niet.');
-    else{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type:'text/plain;charset=utf-8'}));a.download=filename;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+    bron?.stop();bron=null;if(!aan)return;
+    geluid??=new (window.AudioContext||window.webkitAudioContext)();geluid.resume();
+    const n=geluid.sampleRate*4,b=geluid.createBuffer(1,n,geluid.sampleRate),a=b.getChannelData(0);let z=0;
+    for(let i=0;i<n;i++){z=z*.97+(Math.random()*2-1)*.03;a[i]=z*.12}
+    for(let t=0;t<46;t++){const p=Math.random()*(n-400)|0,v=.05+Math.random()**3*.35;for(let i=0;i<120;i++)a[p+i]+=(Math.random()*2-1)*v*Math.exp(-i/18)}
+    bron=geluid.createBufferSource();bron.buffer=b;bron.loop=true;const g=geluid.createGain();g.gain.value=.5;bron.connect(g).connect(geluid.destination);bron.start();
+  }catch(e){}
+}
+function draai(p){platen.forEach(q=>{const a=q===p;q.classList.toggle('draait',a);q.querySelector('.hoes').setAttribute('aria-pressed',a)});naald(!!p)}
+platen.forEach(p=>p.querySelector('.hoes').onclick=()=>draai(p.classList.contains('draait')?null:p));
+document.addEventListener('visibilitychange',()=>{if(document.hidden)draai(null)});
+
+function opslaan(filename,data){
+  try{
+    const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type:'text/plain;charset=utf-8'}));a.download=filename;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
     meld('Bestand aangeboden: '+filename);
   }catch(e){meld('Het bestand is niet opgeslagen. Probeer het opnieuw.')}
 }
+const inHoek=d=>d.spullen.split(',').filter(k=>dingen[k]).map(k=>dingen[k]).join('\n');
 $('dl').onclick=()=>{
-  const d=lees();
+  const d=lees(),h=[inHoek(d),d.hoek].filter(Boolean).join('\n');
   let t=`Laatste wensen van ${d.naam||'(naam niet ingevuld)'}\nOpgeslagen op ${new Date().toLocaleDateString('nl-NL')}\n\nMUZIEK\n`;
   for(let i=1;i<=3;i++) t+=`\n${i}. ${d['titel'+i]||'(nog niet gekozen)'}${d['artiest'+i]?' van '+d['artiest'+i]:''}\n   Wanneer: ${d['moment'+i]}\n${d['waarom'+i]?'   Denk aan: '+d['waarom'+i]+'\n':''}`;
-  if(d.hoek) t+=`\nDE LUISTERHOEK\n${d.hoek}\n`;
+  if(h) t+=`\nDE LUISTERHOEK\n${h}\n`;
   if(d.verder) t+=`\nVERDER\n${d.verder}\n`;
   opslaan('laatste-wensen.txt',t);
 };
 $('backup').onclick=()=>opslaan('laatste-wensen.json',JSON.stringify(lees(),null,2));
 $('open').onchange=async e=>{
   const f=e.target.files[0]; if(!f)return;
-  try{const d=JSON.parse(await f.text());if(!velden.some(v=>typeof d?.[v.id]==='string'))throw 0;zet(d);bewaar();meld('Bestand geladen.')}catch(x){meld('Dit bestand kan niet worden gelezen. Kies het .json-bestand.')}
+  try{const d=JSON.parse(await f.text());if(!herken(d))throw 0;zet(d);bewaar();meld('Bestand geladen.')}catch(x){meld('Dit bestand kan niet worden gelezen. Kies het .json-bestand.')}
   e.target.value='';
 };
+// Papier krijgt een eigen, rustige bladzijde met alle tekst.
+function naarPapier(){
+  const d=lees(),r=[],zetNeer=(t,x,c)=>{const e=document.createElement(t);e.textContent=x;if(c)e.className=c;r.push(e)};
+  zetNeer('h1','Nog drie nummers');zetNeer('p',d.naam?'De laatste wensen van '+d.naam:'De laatste wensen van: ','g');
+  for(let i=1;i<=3;i++){zetNeer('h2',i+'. '+(d['titel'+i]||'Nog niet gekozen'));if(d['artiest'+i])zetNeer('p',d['artiest'+i]);zetNeer('p',d['moment'+i],'g');if(d['waarom'+i])zetNeer('p',d['waarom'+i])}
+  const h=[inHoek(d),d.hoek].filter(Boolean).join('\n');
+  if(h){zetNeer('h2','De luisterhoek');zetNeer('p',h)}
+  if(d.verder){zetNeer('h2','Verder');zetNeer('p',d.verder)}
+  $('papier').replaceChildren(...r);
+}
+addEventListener('beforeprint',naarPapier);
+addEventListener('afterprint',()=>$('papier').replaceChildren());
 $('print').onclick=()=>{naarPapier();window.print()};
 $('wis').onclick=()=>$('zeker').hidden=!$('zeker').hidden;
-$('zeker').onclick=()=>{$('f').reset();try{localStorage.removeItem(sleutel)}catch(e){}$('zeker').hidden=true;meld('Alles is gewist.')};
+$('zeker').onclick=()=>{zet(null);$('papier').replaceChildren();draai(null);try{localStorage.removeItem(sleutel)}catch(e){}$('zeker').hidden=true;meld('Alles is gewist.')};
 </script>
 </body>
 </html>
