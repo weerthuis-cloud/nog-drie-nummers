@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<title>Nog drie nummers</title>
+<meta name="claude:search" content="Een Nederlandstalige pagina in de sfeer van een luisterhoek met een platenspeler om drie nummers voor je uitvaart en andere wensen vast te leggen. Je bewaart ze als bestand voor je nabestaanden. Er wordt niets naar een server gestuurd.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+@font-face{font-family:G;src:url(lettertypes/eb-garamond-regular.woff2) format("woff2")}
+@font-face{font-family:G;font-style:italic;src:url(lettertypes/eb-garamond-italic.woff2) format("woff2")}
+:root{--muur:#efe9df;--vlak:#f9f6f0;--inkt:#2d241d;--zacht:#6d6056;--hout:#8a532f;--lijn:#b9aa97;color-scheme:light}
+*{box-sizing:border-box}
+body{margin:0;background:var(--muur);color:var(--inkt);font:19px/1.55 G,Georgia,serif}
+.binnen{max-width:760px;margin:0 auto;padding:0 20px}
+header{padding:34px 0 0}
+h1{font-weight:400;font-size:clamp(2.8rem,10vw,5rem);line-height:1;margin:0}
+.onder{font-style:italic;color:var(--zacht);margin:8px 0 24px;font-size:1.25rem}
+.scene{max-width:900px;margin:0 auto}.scene svg{display:block;width:100%;height:auto}
+.speelt .stip{animation:loop 1.8s linear infinite}
+@keyframes loop{to{stroke-dashoffset:-144}}
+@media (prefers-reduced-motion:reduce){.speelt .stip{animation:none}}
+h2{font-weight:400;font-size:2rem;margin:52px 0 10px}
+p{margin:0 0 14px}.intro{margin-top:34px;font-size:1.35rem}.klein{font-size:1rem;color:var(--zacht)}
+label{display:block;font-style:italic;color:var(--zacht);margin-top:16px}
+input,select,textarea{font:inherit;color:var(--inkt);background:var(--vlak);border:1px solid var(--lijn);border-radius:4px;width:100%;padding:9px 12px}
+textarea{resize:vertical;min-height:80px}
+.plank{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:end;border-bottom:14px solid var(--hout);margin:24px 0 34px;padding:0 8px}
+.hoes{position:relative;aspect-ratio:1;box-shadow:0 6px 14px rgba(45,36,29,.28)}
+.hoes svg{display:block;width:100%;height:100%}
+.hoes span{position:absolute;left:0;right:0;bottom:0;background:var(--vlak);padding:4px 8px;font-size:.9rem;line-height:1.2;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.track{border-top:1px solid var(--lijn);padding:22px 0 26px}
+.nr{font-style:italic;font-size:1.6rem;color:var(--hout)}
+.velden{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 18px}.breed{grid-column:1/-1}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+input.titel{font-size:1.6rem;margin-top:8px}
+.acties{background:#e3d9ca;margin-top:44px;padding:1px 0 52px}
+button,.knop{font:600 1.05rem G,Georgia,serif;font-style:normal;cursor:pointer;background:var(--hout);color:#fff;border:1px solid var(--hout);border-radius:4px;padding:10px 16px;margin:0}
+.stil{background:transparent;color:var(--inkt)}
+.rij{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0}
+input.verborgen{position:absolute;opacity:0;width:1px;height:1px}
+:focus-visible,.knop:focus-within{outline:3px solid #2f5d8a;outline-offset:2px}
+[hidden]{display:none!important}
+@media (max-width:600px){.velden{grid-template-columns:1fr}.hoes span{font-size:.75rem}}
+@media print{.acties,.scene,.plank{display:none!important}body{background:#fff}}
+header.binnen{padding-top:88px}
+header h1{border-bottom:1px solid var(--inkt);padding-bottom:22px}
+.onder{margin:18px 0 0}
+.intro{margin-top:56px}
+input,select,textarea{background:transparent;border:0;border-bottom:1px solid var(--lijn);border-radius:0;padding:8px 0}
+input.titel{font-size:2rem}
+.acties{background:transparent;border-top:1px solid var(--inkt)}
+.foto{position:relative;padding:0;background:#2a1d13}
+.foto img{display:block;width:100%;height:min(88vh,760px);object-fit:cover;object-position:30% 60%}
+.titel-op{position:absolute;inset:auto 0 0;padding:120px max(20px,calc(50% - 360px)) 30px;background:linear-gradient(transparent,rgba(28,18,10,.88));color:#fbf6ec}
+.foto h1{border:0;padding:0}
+.foto .onder{color:#eadfcd;margin:8px 0 0}
+.proef{text-align:right;font-size:.85rem;color:var(--zacht);margin:6px 12px 0}
+@media (max-width:600px){.foto img{height:62vh;object-position:48% 60%}}
+@media print{.foto,.proef{display:none}}
+:root{--muur:#f3e6cc;--vlak:#fbf3e2;--inkt:#2b1a10;--zacht:#6b5040;--hout:#a8451c;--lijn:#c9a878}
+header.kamer{background:#3b2314;color:#f6e8cc;padding:0 0 22px;border-bottom:8px solid #d99a20}
+header.kamer .binnen{padding-top:44px}
+.kamer h1{border:0;padding:0;color:#f6e8cc}
+.kamer .onder{color:#e8b54a;margin:8px 0 24px}
+.kamer img{display:block;width:100%;height:auto;border-radius:6px}
+.kamer .proef{color:#cdb89a;margin:8px 0 0}
+h2{color:#17606a}.nr{color:#a8451c}
+.acties{background:#17606a;color:#fbf3e2;border:0}.acties h2{color:#fbf3e2}.acties .stil{color:#fbf3e2;border-color:#fbf3e2}
+.acties button:not(.stil){background:#d99a20;border-color:#d99a20;color:#2b1a10}
+@media print{header.kamer{background:#fff;color:#000;border:0}.kamer h1{color:#000}.kamer img{display:none}}
+:root{--muur:#f2e8d5;--vlak:#faf4e8;--inkt:#26201a;--zacht:#675a4c;--hout:#a4501f;--lijn:#c6ac86}
+header.kamer{background:#211c15;border-bottom-color:#c9691f}
+.kamer .onder{color:#e8b46a}
+.kamer img{width:auto;max-width:100%;max-height:max(420px,calc(100vh - 230px))}
+.kamer .proef{text-align:left}
+h2{color:#3f4f37}.acties{background:#2f3a2a}
+.acties button:not(.stil){background:#e0a04a;border-color:#e0a04a}
+.papier{display:none}
+@media print{#f input,#f select,#f textarea{display:none}.papier{display:block;white-space:pre-wrap;overflow-wrap:anywhere;border-bottom:1px solid var(--lijn);padding:8px 0;min-height:calc(1.55em + 17px)}.papier.lang{min-height:80px}.papier.titel{font-size:2rem;margin-top:8px}.track{break-inside:avoid}}
+</style>
+</head>
+<body>
+<header class="kamer"><div class="binnen"><h1>Nog drie nummers</h1><p class="onder">Ga zitten. Luister. Denk aan ons.</p><img src="foto/luisterhoek.jpg" width="1300" height="1526" alt="Een luisterhoek bij het raam met een platenspeler onder een oranje kleed, speakers, een brandende lamp, een plank met platen en een schilderij"><p class="proef">Foto: Ánh Đặng via Pexels</p></div></header>
+<main>
+<form id="f" class="binnen">
+<p class="intro">Stel je een rustige hoek voor, met een platenspeler en een stoel. Wie wil, gaat zitten, luistert naar jouw drie nummers en denkt aan jullie leven samen.</p>
+<p class="klein">Wat je invult blijft in deze browser en gaat nergens naartoe. Deel je deze computer, wis dan na het downloaden je gegevens. Dit is geen testament of codicil.</p>
+<label for="naam">Jouw naam</label><input id="naam" autocomplete="off">
+<h2>Mijn drie nummers</h2>
+<div id="nummers"></div>
+<h2>De luisterhoek</h2>
+<label for="hoek">Hoe moet die eruitzien?</label><textarea id="hoek" placeholder="Een platenspeler, een makkelijke stoel, een witte roos"></textarea>
+<label for="verder">Wat wil je verder meegeven?</label><textarea id="verder"></textarea>
+</form>
+<section class="acties"><div class="binnen">
+<h2>Geef het door</h2>
+<p>Niemand kan dit vinden als jij het niet geeft. Download het en vertel iemand die je vertrouwt waar het staat.</p>
+<div class="rij">
+<button type="button" id="dl">Download voor nabestaanden</button>
+<button type="button" class="stil" id="backup">Bewaar om later te bewerken</button>
+<label class="knop stil">Open bewaard bestand<input class="verborgen" type="file" id="open" accept=".json"></label>
+<button type="button" class="stil" id="print">Afdrukken</button>
+</div>
+<div class="rij"><button type="button" class="stil" id="wis">Wis mijn gegevens</button><button type="button" id="zeker" hidden>Ja, alles wissen</button></div>
+<p id="melding" role="status"></p>
+</div></section>
+</main>
+<script>
+const $=id=>document.getElementById(id), sleutel='laatste-wensen-v1';
+const momenten=['Nog niet bepaald','Bij binnenkomst','Tijdens de dienst','Bij het afscheid'];
+for(let i=1;i<=3;i++){
+  const s=document.createElement('div');
+  s.className='track'; s.setAttribute('role','group'); s.setAttribute('aria-label','Nummer '+i);
+  s.innerHTML=`<div class="nr">Nummer ${i}</div><div class="velden"><div class="breed"><label class="sr" for="titel${i}">Titel van nummer ${i}</label><input class="titel" id="titel${i}" autocomplete="off" placeholder="Titel"></div><div><label for="artiest${i}">Artiest of componist</label><input id="artiest${i}" autocomplete="off"></div><div><label for="moment${i}">Wanneer</label><select id="moment${i}">${momenten.map(m=>`<option>${m}</option>`).join('')}</select></div><div class="breed"><label for="waarom${i}">Waar moeten ze aan denken?</label><textarea id="waarom${i}"></textarea></div></div>`;
+  $('nummers').append(s);
+}
+const velden=[...$('f').querySelectorAll('input,select,textarea')];
+// Afdrukken: invoervelden kappen lange tekst af, daarom krijgt elk veld een gewone tekstkopie die alleen op papier staat.
+const papier=velden.map(v=>{const p=document.createElement('div');p.className='papier'+(v.matches('.titel')?' titel':'')+(v.matches('textarea')?' lang':'');v.after(p);return p});
+const naarPapier=()=>velden.forEach((v,i)=>papier[i].textContent=v.value);
+addEventListener('beforeprint',naarPapier);
+const lees=()=>Object.fromEntries(velden.map(v=>[v.id,v.value]));
+const zet=d=>velden.forEach(v=>{if(typeof d?.[v.id]==='string')v.value=d[v.id]});
+const meld=t=>$('melding').textContent=t;
+const bewaar=()=>{try{localStorage.setItem(sleutel,JSON.stringify(lees()))}catch(e){}};
+try{zet(JSON.parse(localStorage.getItem(sleutel)))}catch(e){}
+$('f').addEventListener('input',()=>{bewaar()});
+$('f').addEventListener('submit',e=>e.preventDefault());
+window.claude?.hot?.snapshot(lees);
+window.claude?.hot?.ready?.(d=>zet(d));
+let downloads=null;
+if(window.claude?.use){$('print').hidden=true;window.claude.use('downloads').then(d=>downloads=d)}
+async function opslaan(filename,data){
+  try{
+    if(downloads) await downloads.save({filename,data});
+    else if(window.claude) return meld('Downloaden lukt in deze weergave niet.');
+    else{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type:'text/plain;charset=utf-8'}));a.download=filename;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+    meld('Bestand aangeboden: '+filename);
+  }catch(e){meld('Het bestand is niet opgeslagen. Probeer het opnieuw.')}
+}
+$('dl').onclick=()=>{
+  const d=lees();
+  let t=`Laatste wensen van ${d.naam||'(naam niet ingevuld)'}\nOpgeslagen op ${new Date().toLocaleDateString('nl-NL')}\n\nMUZIEK\n`;
+  for(let i=1;i<=3;i++) t+=`\n${i}. ${d['titel'+i]||'(nog niet gekozen)'}${d['artiest'+i]?' van '+d['artiest'+i]:''}\n   Wanneer: ${d['moment'+i]}\n${d['waarom'+i]?'   Denk aan: '+d['waarom'+i]+'\n':''}`;
+  if(d.hoek) t+=`\nDE LUISTERHOEK\n${d.hoek}\n`;
+  if(d.verder) t+=`\nVERDER\n${d.verder}\n`;
+  opslaan('laatste-wensen.txt',t);
+};
+$('backup').onclick=()=>opslaan('laatste-wensen.json',JSON.stringify(lees(),null,2));
+$('open').onchange=async e=>{
+  const f=e.target.files[0]; if(!f)return;
+  try{const d=JSON.parse(await f.text());if(!velden.some(v=>typeof d?.[v.id]==='string'))throw 0;zet(d);bewaar();meld('Bestand geladen.')}catch(x){meld('Dit bestand kan niet worden gelezen. Kies het .json-bestand.')}
+  e.target.value='';
+};
+$('print').onclick=()=>{naarPapier();window.print()};
+$('wis').onclick=()=>$('zeker').hidden=!$('zeker').hidden;
+$('zeker').onclick=()=>{$('f').reset();try{localStorage.removeItem(sleutel)}catch(e){}$('zeker').hidden=true;meld('Alles is gewist.')};
+</script>
+</body>
+</html>
